@@ -3,178 +3,298 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nfakha | مطور ألعاب</title>
-  <meta name="claude:search" content="صفحة تعريفية لـ Nfakha، مطور ألعاب مستقل. تعرض نبذة عنه وقائمة بألعابه وطرق التواصل معه. تصميم داكن بخط تجوال، باتجاه من اليمين لليسار.">
-  <meta name="description" content="Nfakha، مطور ألعاب مستقل.">
+  <title>Nfakha | مطور ألعاب مستقل</title>
+  <meta name="description" content="Nfakha، مطور ألعاب مستقل. ألعابه، وقناته على يوتيوب، وطرق التواصل معه.">
+  <meta property="og:title" content="Nfakha | مطور ألعاب مستقل">
+  <meta property="og:description" content="ألعاب مستقلة صغيرة، وفيديوهات تطوير على يوتيوب.">
+  <meta property="og:url" content="https://aplexmc.xyz/">
+  <link rel="canonical" href="https://aplexmc.xyz/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --ink: #14131a;
-      --paper: #f3ede2;
-      --muted: #8d8799;
-      --accent: #ff6b3d;
-      --line: #2c2a35;
-      --radius: 6px;
+      --paper: #f5f1e8;
+      --ink: #15171c;
+      --ink-soft: #4a4d56;
+      --rule: #d9d3c4;
+      --teal: #0f7c6e;
+      --teal-ink: #0a5249;
+      --sun: #ffb84d;
+      --max: 1040px;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    *, *::before, *::after { box-sizing: border-box; }
+    * { margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
     body {
       font-family: "Tajawal", system-ui, sans-serif;
-      background: var(--ink);
-      color: var(--paper);
-      line-height: 1.7;
-      font-size: 1.05rem;
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 1.08rem;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
     }
     a { color: inherit; }
-    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    :focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; border-radius: 3px; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 1.4rem; }
 
-    .wrap { max-width: 880px; margin: 0 auto; padding: 0 1.25rem; }
-
-    header.hero {
-      min-height: 80vh;
-      display: flex;
-      align-items: center;
-      padding: 4rem 0;
-      border-bottom: 1px solid var(--line);
+    /* ---------- Top bar ---------- */
+    .bar {
+      position: sticky; top: 0; z-index: 20;
+      background: var(--paper);
+      border-bottom: 2px solid var(--ink);
     }
+    .bar .wrap { display: flex; justify-content: space-between; align-items: center; height: 64px; }
+    .logo { font-weight: 900; font-size: 1.4rem; text-decoration: none; letter-spacing: -.02em; }
+    .bar nav { display: flex; gap: 1.4rem; }
+    .bar nav a { text-decoration: none; font-weight: 500; font-size: .98rem; border-bottom: 2px solid transparent; padding-bottom: 2px; }
+    .bar nav a:hover { border-color: var(--teal); }
+
+    /* ---------- Hero ---------- */
+    .hero { padding: 5.5rem 0 4.5rem; }
+    .hero .kicker { font-weight: 700; color: var(--teal); font-size: 1rem; }
     .hero h1 {
-      font-size: clamp(3.5rem, 12vw, 7rem);
-      font-weight: 800;
-      line-height: 1;
-      letter-spacing: -0.02em;
+      margin-top: .5rem;
+      font-size: clamp(4rem, 15vw, 9.5rem);
+      font-weight: 900;
+      line-height: .9;
+      letter-spacing: -.04em;
     }
-    .hero .role {
-      margin-top: 1rem;
-      font-size: 1.4rem;
-      color: var(--accent);
-      font-weight: 500;
+    .hero .lead {
+      margin-top: 1.75rem;
+      max-width: 34ch;
+      font-size: clamp(1.25rem, 2.6vw, 1.6rem);
+      line-height: 1.5;
+      color: var(--ink-soft);
     }
-    .hero .tagline {
-      margin-top: 1.5rem;
-      max-width: 36ch;
-      color: var(--muted);
+    .hero .lead mark {
+      background: linear-gradient(transparent 58%, var(--sun) 58%);
+      color: inherit;
+      padding: 0 .1em;
     }
-
-    section { padding: 4rem 0; border-bottom: 1px solid var(--line); }
-    section:last-of-type { border-bottom: none; }
-    h2 {
-      font-size: 1.9rem;
-      font-weight: 800;
-      margin-bottom: 1.5rem;
-    }
-    .about p { max-width: 62ch; color: #d9d3c7; }
-
-    .games {
-      display: grid;
-      gap: 1.25rem;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    }
-    .game {
-      background: #1d1b24;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 1.5rem;
-      transition: border-color .2s ease;
-    }
-    .game:hover { border-color: var(--accent); }
-    .game .thumb {
-      aspect-ratio: 16 / 9;
-      background: repeating-linear-gradient(45deg, #26232f 0 10px, #201e28 10px 20px);
-      border-radius: 4px;
-      margin-bottom: 1rem;
-      display: grid;
-      place-items: center;
-      color: var(--muted);
-      font-size: .9rem;
-    }
-    .game h3 { font-size: 1.3rem; font-weight: 800; }
-    .game .meta { color: var(--muted); font-size: .9rem; margin-top: .25rem; }
-    .game p { margin-top: .75rem; color: #cfc9bd; font-size: .98rem; }
-
-    .links { list-style: none; display: grid; gap: .75rem; }
-    .links a {
-      display: inline-block;
-      padding: .6rem 1.1rem;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
+    .actions { margin-top: 2.25rem; display: flex; gap: .8rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: .4rem;
+      padding: .8rem 1.5rem;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
       text-decoration: none;
-      transition: border-color .2s ease, color .2s ease;
+      font-weight: 700;
+      transition: background .2s, color .2s, transform .15s;
     }
-    .links a:hover { border-color: var(--accent); color: var(--accent); }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-solid { background: var(--ink); color: var(--paper); }
+    .btn-solid:hover { background: var(--teal); border-color: var(--teal); }
+    .btn-line:hover { background: var(--ink); color: var(--paper); }
 
-    footer {
-      padding: 2rem 0 3rem;
-      color: var(--muted);
-      font-size: .9rem;
+    /* ---------- Sections ---------- */
+    section { padding: 4.5rem 0; border-top: 2px solid var(--ink); }
+    .head { display: flex; justify-content: space-between; align-items: end; gap: 1rem; flex-wrap: wrap; margin-bottom: 2.2rem; }
+    .head h2 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 900; letter-spacing: -.03em; line-height: 1; }
+    .head p { color: var(--ink-soft); max-width: 40ch; }
+
+    /* About */
+    .about { display: grid; grid-template-columns: 1.1fr 1fr; gap: 3rem; align-items: start; }
+    .about .big { font-size: clamp(1.4rem, 3vw, 1.9rem); font-weight: 700; line-height: 1.5; }
+    .about p + p { margin-top: 1rem; color: var(--ink-soft); }
+    .facts { list-style: none; border-top: 1px solid var(--rule); }
+    .facts li { display: flex; justify-content: space-between; padding: .9rem 0; border-bottom: 1px solid var(--rule); }
+    .facts span:first-child { color: var(--ink-soft); }
+    .facts strong { font-weight: 800; }
+
+    /* Games: list rows, not cards */
+    .game-list { list-style: none; border-top: 2px solid var(--ink); }
+    .game {
+      display: grid;
+      grid-template-columns: 110px 1fr auto;
+      gap: 1.4rem;
+      align-items: center;
+      padding: 1.4rem 0;
+      border-bottom: 1px solid var(--rule);
+      text-decoration: none;
+      transition: padding .25s ease;
     }
+    .game:hover { padding-inline-start: .6rem; }
+    .game .art {
+      width: 110px; height: 110px;
+      background: var(--teal);
+      display: grid; place-items: center;
+      color: var(--paper);
+      font-weight: 900; font-size: 2.2rem;
+    }
+    .game:nth-child(2) .art { background: var(--sun); color: var(--ink); }
+    .game:nth-child(3) .art { background: var(--ink); }
+    .game h3 { font-size: 1.6rem; font-weight: 900; line-height: 1.1; }
+    .game p { color: var(--ink-soft); margin-top: .25rem; font-size: 1rem; }
+    .game .meta { font-size: .9rem; color: var(--teal-ink); font-weight: 700; margin-top: .4rem; }
+    .game .go { font-weight: 800; white-space: nowrap; }
+    .note { margin-top: 1rem; color: var(--ink-soft); font-size: .92rem; }
 
+    /* YouTube */
+    .yt {
+      display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: center;
+      background: var(--ink); color: var(--paper);
+      padding: 2.5rem; border-radius: 18px;
+    }
+    .yt h3 { font-size: clamp(1.6rem, 3.5vw, 2.2rem); font-weight: 900; line-height: 1.15; }
+    .yt p { color: #c9c6bd; margin-top: .6rem; max-width: 46ch; }
+    .yt .btn-solid { background: var(--sun); color: var(--ink); border-color: var(--sun); }
+    .yt .btn-solid:hover { background: #ffc96e; border-color: #ffc96e; }
+
+    /* Contact */
+    .contact h2 { font-size: clamp(2.6rem, 8vw, 5.5rem); font-weight: 900; line-height: .95; letter-spacing: -.04em; }
+    .contact p { margin-top: 1rem; color: var(--ink-soft); max-width: 44ch; }
+    .contact .actions { margin-top: 2rem; }
+
+    footer { border-top: 2px solid var(--ink); padding: 1.6rem 0 2.4rem; font-size: .92rem; color: var(--ink-soft); }
+    footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    footer a { font-weight: 700; }
+
+    /* One entrance moment */
+    @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+    .hero > .wrap > * { animation: rise .8s cubic-bezier(.2,.7,.2,1) both; }
+    .hero > .wrap > *:nth-child(2) { animation-delay: .07s; }
+    .hero > .wrap > *:nth-child(3) { animation-delay: .14s; }
+    .hero > .wrap > *:nth-child(4) { animation-delay: .21s; }
+
+    /* Responsive */
+    @media (max-width: 760px) {
+      .about { grid-template-columns: 1fr; gap: 2rem; }
+      .yt { grid-template-columns: 1fr; padding: 1.8rem; }
+      .bar nav { gap: .9rem; }
+      .bar nav a { font-size: .88rem; }
+      .game { grid-template-columns: 76px 1fr; }
+      .game .art { width: 76px; height: 76px; font-size: 1.6rem; }
+      .game .go { grid-column: 2; }
+    }
+    @media (max-width: 420px) {
+      .bar .wrap { height: auto; padding-top: .7rem; padding-bottom: .7rem; flex-direction: column; gap: .4rem; }
+    }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      * { transition: none !important; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
     }
   </style>
 </head>
 <body>
 
-  <header class="hero">
+  <header class="bar">
     <div class="wrap">
-      <!-- عدّل الاسم والعبارة هنا -->
-      <h1>Nfakha</h1>
-      <p class="role">مطور ألعاب مستقل</p>
-      <p class="tagline">أصنع ألعاب صغيرة تركز على الفكرة والتجربة. (عدّل هذا النص بوصفك الخاص.)</p>
+      <a href="#top" class="logo">Nfakha.</a>
+      <nav aria-label="القائمة الرئيسية">
+        <a href="#about">عني</a>
+        <a href="#games">الألعاب</a>
+        <a href="#videos">الفيديوهات</a>
+        <a href="#contact">تواصل</a>
+      </nav>
     </div>
   </header>
 
-  <main>
-    <section class="about">
+  <main id="top">
+    <div class="hero">
       <div class="wrap">
-        <h2>عني</h2>
-        <!-- اكتب هنا قصتك كمطور: كيف بدأت، وأي نوع ألعاب تحبه، وخبرتك. -->
-        <p>
-          مرحباً، أنا Nfakha. أطور ألعاب مستقلة، وأهتم بالتفاصيل الصغيرة التي تجعل اللعبة ممتعة.
-          هنا تجد مشاريعي وطرق التواصل معي. (هذا نص تجريبي، غيّره بمعلوماتك.)
-        </p>
+        <p class="kicker">مطور ألعاب مستقل</p>
+        <h1>Nfakha</h1>
+        <p class="lead">أصنع ألعاباً صغيرة <mark>تركز على الفكرة</mark> والتجربة، وأشارك كيف أبنيها على يوتيوب. (نص تجريبي، عدّله بوصفك.)</p>
+        <div class="actions">
+          <a href="#games" class="btn btn-solid">شوف الألعاب</a>
+          <a href="#videos" class="btn btn-line">قناتي على يوتيوب</a>
+        </div>
       </div>
-    </section>
+    </div>
 
-    <section>
+    <section id="about">
       <div class="wrap">
-        <h2>ألعابي</h2>
-        <div class="games">
-          <!-- كرر هذا القسم لكل لعبة -->
-          <article class="game">
-            <div class="thumb">صورة اللعبة</div>
-            <h3>اسم اللعبة الأولى</h3>
-            <p class="meta">PC · Android · 2025</p>
-            <p>وصف قصير للعبة: ما نوعها، وما الذي يميزها. (نص تجريبي.)</p>
-          </article>
-          <article class="game">
-            <div class="thumb">صورة اللعبة</div>
-            <h3>اسم اللعبة الثانية</h3>
-            <p class="meta">المتصفح · 2024</p>
-            <p>وصف قصير للعبة الثانية. (نص تجريبي.)</p>
-          </article>
+        <div class="about">
+          <div>
+            <p class="big">مرحباً، أنا Nfakha. أطور ألعاباً مستقلة، وأهتم بالتفاصيل الصغيرة اللي تخلي اللعبة ممتعة من أول دقيقة.</p>
+          </div>
+          <div>
+            <p>(نص تجريبي. اكتب هنا قصتك: كيف بدأت، وأي نوع ألعاب تحبه، وأهم مشاريعك.)</p>
+            <ul class="facts" style="margin-top:1.5rem">
+              <!-- الأرقام تجريبية، حدّثها بأرقامك الحقيقية -->
+              <li><span>ألعاب منشورة</span><strong>3</strong></li>
+              <li><span>فيديوهات تطوير</span><strong>—</strong></li>
+              <li><span>المنصات</span><strong>PC · Android</strong></li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
 
-    <section>
+    <section id="games">
       <div class="wrap">
-        <h2>تواصل معي</h2>
-        <ul class="links">
-          <!-- ضع روابطك الحقيقية هنا -->
-          <li><a href="#" target="_blank" rel="noopener">itch.io</a></li>
-          <li><a href="#" target="_blank" rel="noopener">يوتيوب</a></li>
-          <li><a href="mailto:example@example.com">البريد الإلكتروني</a></li>
+        <div class="head">
+          <h2>الألعاب</h2>
+          <p>مشاريع منشورة وتجارب قيد التطوير.</p>
+        </div>
+        <ul class="game-list">
+          <!-- كرر العنصر li لكل لعبة -->
+          <li>
+            <a class="game" href="#">
+              <div class="art" aria-hidden="true">N</div>
+              <div>
+                <h3>اسم اللعبة الأولى</h3>
+                <p>وصف قصير: ما نوعها، وما الذي يميزها. (نص تجريبي.)</p>
+                <p class="meta">PC · 2025</p>
+              </div>
+              <span class="go">العب ←</span>
+            </a>
+          </li>
+          <li>
+            <a class="game" href="#">
+              <div class="art" aria-hidden="true">F</div>
+              <div>
+                <h3>اسم اللعبة الثانية</h3>
+                <p>وصف قصير للعبة الثانية. (نص تجريبي.)</p>
+                <p class="meta">المتصفح · 2024</p>
+              </div>
+              <span class="go">العب ←</span>
+            </a>
+          </li>
+          <li>
+            <a class="game" href="#">
+              <div class="art" aria-hidden="true">?</div>
+              <div>
+                <h3>مشروع قادم</h3>
+                <p>شي قيد التطوير، تابعني عشان تشوفه أول.</p>
+                <p class="meta">قريباً</p>
+              </div>
+              <span class="go">تابع ←</span>
+            </a>
+          </li>
         </ul>
+      </div>
+    </section>
+
+    <section id="videos">
+      <div class="wrap">
+        <div class="yt">
+          <div>
+            <h3>قناة Nfakha Dev على يوتيوب</h3>
+            <p>فيديوهات عن تطوير الألعاب، وخطوات بناء المشاريع من الصفر. (عدّل الوصف ليناسب محتواك.)</p>
+          </div>
+          <a class="btn btn-solid" href="https://www.youtube.com/@nfakha-dev" target="_blank" rel="noopener">اشترك في القناة</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div class="wrap">
+        <h2>عندك فكرة<br>أو مشروع؟</h2>
+        <p>راسلني مباشرة، وأرد عليك في أقرب وقت.</p>
+        <div class="actions">
+          <a class="btn btn-solid" href="mailto:nfakha.official@gmail.com">nfakha.official@gmail.com</a>
+        </div>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="wrap">© 2026 Nfakha. جميع الحقوق محفوظة.</div>
+    <div class="wrap">
+      <span>© 2026 Nfakha. جميع الحقوق محفوظة.</span>
+      <a href="https://www.youtube.com/@nfakha-dev" target="_blank" rel="noopener">يوتيوب</a>
+    </div>
   </footer>
 
 </body>
