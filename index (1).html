@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nfakha | مطور ألعاب</title>
+  <meta name="claude:search" content="صفحة تعريفية لـ Nfakha، مطور ألعاب مستقل. تعرض نبذة عنه وقائمة بألعابه وطرق التواصل معه. تصميم داكن بخط تجوال، باتجاه من اليمين لليسار.">
+  <meta name="description" content="Nfakha، مطور ألعاب مستقل.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #14131a;
+      --paper: #f3ede2;
+      --muted: #8d8799;
+      --accent: #ff6b3d;
+      --line: #2c2a35;
+      --radius: 6px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Tajawal", system-ui, sans-serif;
+      background: var(--ink);
+      color: var(--paper);
+      line-height: 1.7;
+      font-size: 1.05rem;
+    }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+    .wrap { max-width: 880px; margin: 0 auto; padding: 0 1.25rem; }
+
+    header.hero {
+      min-height: 80vh;
+      display: flex;
+      align-items: center;
+      padding: 4rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero h1 {
+      font-size: clamp(3.5rem, 12vw, 7rem);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+    .hero .role {
+      margin-top: 1rem;
+      font-size: 1.4rem;
+      color: var(--accent);
+      font-weight: 500;
+    }
+    .hero .tagline {
+      margin-top: 1.5rem;
+      max-width: 36ch;
+      color: var(--muted);
+    }
+
+    section { padding: 4rem 0; border-bottom: 1px solid var(--line); }
+    section:last-of-type { border-bottom: none; }
+    h2 {
+      font-size: 1.9rem;
+      font-weight: 800;
+      margin-bottom: 1.5rem;
+    }
+    .about p { max-width: 62ch; color: #d9d3c7; }
+
+    .games {
+      display: grid;
+      gap: 1.25rem;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    }
+    .game {
+      background: #1d1b24;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      transition: border-color .2s ease;
+    }
+    .game:hover { border-color: var(--accent); }
+    .game .thumb {
+      aspect-ratio: 16 / 9;
+      background: repeating-linear-gradient(45deg, #26232f 0 10px, #201e28 10px 20px);
+      border-radius: 4px;
+      margin-bottom: 1rem;
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+    .game h3 { font-size: 1.3rem; font-weight: 800; }
+    .game .meta { color: var(--muted); font-size: .9rem; margin-top: .25rem; }
+    .game p { margin-top: .75rem; color: #cfc9bd; font-size: .98rem; }
+
+    .links { list-style: none; display: grid; gap: .75rem; }
+    .links a {
+      display: inline-block;
+      padding: .6rem 1.1rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      text-decoration: none;
+      transition: border-color .2s ease, color .2s ease;
+    }
+    .links a:hover { border-color: var(--accent); color: var(--accent); }
+
+    footer {
+      padding: 2rem 0 3rem;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="wrap">
+      <!-- عدّل الاسم والعبارة هنا -->
+      <h1>Nfakha</h1>
+      <p class="role">مطور ألعاب مستقل</p>
+      <p class="tagline">أصنع ألعاب صغيرة تركز على الفكرة والتجربة. (عدّل هذا النص بوصفك الخاص.)</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="about">
+      <div class="wrap">
+        <h2>عني</h2>
+        <!-- اكتب هنا قصتك كمطور: كيف بدأت، وأي نوع ألعاب تحبه، وخبرتك. -->
+        <p>
+          مرحباً، أنا Nfakha. أطور ألعاب مستقلة، وأهتم بالتفاصيل الصغيرة التي تجعل اللعبة ممتعة.
+          هنا تجد مشاريعي وطرق التواصل معي. (هذا نص تجريبي، غيّره بمعلوماتك.)
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>ألعابي</h2>
+        <div class="games">
+          <!-- كرر هذا القسم لكل لعبة -->
+          <article class="game">
+            <div class="thumb">صورة اللعبة</div>
+            <h3>اسم اللعبة الأولى</h3>
+            <p class="meta">PC · Android · 2025</p>
+            <p>وصف قصير للعبة: ما نوعها، وما الذي يميزها. (نص تجريبي.)</p>
+          </article>
+          <article class="game">
+            <div class="thumb">صورة اللعبة</div>
+            <h3>اسم اللعبة الثانية</h3>
+            <p class="meta">المتصفح · 2024</p>
+            <p>وصف قصير للعبة الثانية. (نص تجريبي.)</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>تواصل معي</h2>
+        <ul class="links">
+          <!-- ضع روابطك الحقيقية هنا -->
+          <li><a href="#" target="_blank" rel="noopener">itch.io</a></li>
+          <li><a href="#" target="_blank" rel="noopener">يوتيوب</a></li>
+          <li><a href="mailto:example@example.com">البريد الإلكتروني</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">© 2026 Nfakha. جميع الحقوق محفوظة.</div>
+  </footer>
+
+</body>
+</html>
